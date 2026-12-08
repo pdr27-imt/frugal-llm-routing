@@ -1,0 +1,39 @@
+site_name: Frugal LLM Routing — PDR 2027
+site_description: Orchestration multi-LLM, répondre avec le plus petit modèle suffisant
+repo_url: https://github.com/pdr27-imt/frugal-llm-routing
+docs_dir: docs
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+  palette:
+    - scheme: default
+      toggle: { icon: material/brightness-7, name: Mode sombre }
+    - scheme: slate
+      toggle: { icon: material/brightness-4, name: Mode clair }
+markdown_extensions:
+  - admonition
+  - footnotes
+  - tables
+  - toc: { permalink: true }
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex: { generic: true }
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+nav:
+  - Accueil: index.md
+  - Motivation:
+      - motivation/index.md
+      - Question de recherche: motivation/question-de-recherche.md
+      - 1. Pourquoi plusieurs LLM ?: motivation/01-pourquoi-multi-llm.md
+      - 2. Choisir le modèle avant de répondre: motivation/02-routage.md
+      - 3. Commencer petit, escalader si besoin: motivation/03-cascades.md
+      - 4. Agents, budget et outils existants: motivation/04-orchestration-budget-outils.md
+  - Proposition d'action: proposition.md
+  - Planning: planning.md
+  - Références: references.md

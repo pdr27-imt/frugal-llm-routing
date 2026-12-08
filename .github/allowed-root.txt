@@ -1,0 +1,13 @@
+.github
+.gitignore
+CONTRIBUTING.md
+LICENSE
+README.md
+data
+docs
+mkdocs.yml
+notebooks
+pyproject.toml
+requirements.txt
+src
+tests

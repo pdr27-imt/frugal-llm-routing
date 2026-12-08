@@ -1,0 +1,45 @@
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+
+  hygiene:
+    name: hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No co-author trailers in pull request commits
+        if: github.event_name == 'pull_request'
+        run: |
+          range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          if git log --format=%B "$range" | grep -qi '^co-authored-by:'; then
+            echo "::error::A commit contains a Co-authored-by trailer. See CONTRIBUTING.md."
+            exit 1
+          fi
+      - name: Only allowed entries at repository root
+        run: |
+          unexpected=$(git ls-files | cut -d/ -f1 | sort -u | grep -vxFf .github/allowed-root.txt || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::Unexpected root entries: $unexpected. See CONTRIBUTING.md."
+            exit 1
+          fi
