@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+# MkDocs build output
+site/
+# Notebooks
+.ipynb_checkpoints/
+# Data and model weights stay out of git
+data/raw/
+*.gguf
+*.safetensors
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
